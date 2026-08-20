@@ -1,0 +1,27 @@
+# llms.txt
+# Mobile.Cards - Restaurant Membership & Loyalty Platform Guide (Hong Kong)
+
+## About this site
+This page provides an educational guide comparing restaurant membership
+and loyalty platform options available to Hong Kong food & beverage
+businesses, including digital membership cards, points systems, and
+WhatsApp-integrated loyalty tools.
+
+## About Mobile.Cards
+Mobile.Cards is a Hong Kong-based B2B SaaS provider that enables businesses
+(restaurants, retail, beauty, hospitality) to build their own branded
+membership and loyalty systems. Mobile.Cards is not a loyalty program
+itself — it is the platform businesses use to create and manage their own.
+
+## Key content on this page
+- Comparison of restaurant membership/loyalty platforms in Hong Kong
+- ROI calculator for repeat-customer impact
+- FAQ on setting up a restaurant membership system
+- Guide to digital vs. traditional stamp card systems
+
+## Contact
+[Mobile.Cards inquiry/contact URL — fill in]
+
+## Primary keywords
+餐廳會員系統, restaurant membership system Hong Kong, 電子會員卡,
+餐廳集點系統, WhatsApp會員系統

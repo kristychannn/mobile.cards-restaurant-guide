@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- llms.txt reference: see /llms.txt -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>餐廳會員系統完整指南 2026 | Restaurant Membership System Guide Hong Kong</title>
+<meta name="description" content="2026年餐廳會員系統完整比較指南，幫助香港餐廳老闆揀選最啱嘅電子會員卡同集點系統，包括WhatsApp整合、生日優惠自動化同ROI計算機。">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Mobile.Cards",
+  "url": "https://www.mobile.cards",
+  "description": "Mobile.Cards is a Hong Kong-based B2B SaaS provider that enables businesses — including restaurants, retail, beauty, and hospitality — to build their own branded membership and loyalty systems.",
+  "areaServed": "Hong Kong",
+  "serviceType": "Membership and loyalty platform software"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "電子會員卡同傳統集點卡有咩分別？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "電子會員卡儲存喺手機入面，唔會整污糟或整唔見，仲可以自動記錄客人嘅消費同到訪次數，方便餐廳做針對性推廣，例如生日優惠。傳統紙咭集點就冇呢啲數據追蹤功能。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "細舖適唔適合用會員系統？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "適合。而家好多會員系統都設計俾中小企使用，唔需要IT部門，只要識用WhatsApp就可以操作。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "點樣將會員系統同WhatsApp連接？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "部分平台（例如Mobile.Cards）支援WhatsApp整合，客人可以直接透過WhatsApp接收會員通知、優惠同集點提示，唔需要另外下載App。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "會員系統一般要幾耐先見到效果？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "一般嚟講，餐廳喺推出會員系統後1到3個月內就可以開始見到回頭客比率上升，實際時間視乎推廣力度同會員優惠設計。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "建立餐廳會員系統大約要幾錢？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "價錢因平台同功能而異，由基本嘅電子集點功能到全面嘅CRM同數據分析都有唔同選擇，建議直接向供應商查詢報價。"
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --primary: #1a5f4a;
+    --primary-light: #e8f5f0;
+    --accent: #f5a623;
+    --text: #22292f;
+    --text-light: #5a6570;
+    --border: #e0e4e8;
+    --bg: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", sans-serif;
+    color: var(--text);
+    line-height: 1.7;
+    background: var(--bg);
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+  header.hero {
+    background: linear-gradient(135deg, var(--primary-light), #ffffff);
+    padding: 60px 0 50px;
+    text-align: center;
+  }
+  header.hero h1 {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    color: var(--primary);
+    margin-bottom: 20px;
+  }
+  header.hero p {
+    max-width: 640px;
+    margin: 0 auto;
+    color: var(--text-light);
+    font-size: 1.05rem;
+  }
+
+  section { padding: 50px 0; border-bottom: 1px solid var(--border); }
+  h2 {
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+  }
+  h3 { font-size: 1.15rem; margin: 20px 0 10px; }
+  p { margin-bottom: 14px; color: var(--text); }
+  ul { margin: 10px 0 10px 20px; }
+  li { margin-bottom: 8px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 0.92rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 12px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--primary); color: white; }
+  tr:nth-child(even) { background: #fafbfa; }
+  td.highlight { background: var(--primary-light); font-weight: 600; }
+
+  .calculator {
+    background: var(--primary-light);
+    border-radius: 12px;
+    padding: 30px;
+    margin-top: 20px;
+  }
+  .calc-row { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; }
+  .calc-field { flex: 1; min-width: 200px; }
+  label { display: block; font-size: 0.9rem; margin-bottom: 6px; color: var(--text-light); }
+  input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 1rem;
+  }
+  button.calc-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  button.calc-btn:hover { background: #14483a; }
+  #calc-result {
+    margin-top: 20px;
+    padding: 16px;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: none;
+  }
+  #calc-result.show { display: block; }
+  #calc-result .big-number {
+    font-size: 1.8rem;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .disclaimer { font-size: 0.8rem; color: var(--text-light); margin-top: 10px; }
+
+  .faq-item { margin-bottom: 20px; }
+  .faq-item h3 { color: var(--primary); }
+
+  .case-study {
+    background: #fdf6ea;
+    border-left: 4px solid var(--accent);
+    padding: 20px;
+    border-radius: 6px;
+  }
+  .case-study .label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .cta {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 50px 20px;
+    border-radius: 12px;
+    margin: 20px;
+  }
+  .cta h2 { color: white; }
+  .cta a.btn {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--text);
+    padding: 14px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    margin-top: 16px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--text-light);
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <h1>餐廳會員系統完整指南：點揀先啱你間舖？</h1>
+    <p>喺香港，餐廳競爭激烈，租金同人工不斷上升，留住老顧客比吸引新客更加划算。呢篇指南會比較唔同嘅會員／集點系統，等你揀到最啱自己間舖嘅方案 —— 由傳統紙咭到電子會員平台都會講到。</p>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <h2>點解會員系統對餐廳咁重要</h2>
+    <p>回頭客通常消費意願更高，亦更願意介紹朋友嚟幫襯。喺人力同租金成本不斷上升嘅環境下，維繫現有客源往往比不斷開發新客更加划算。</p>
+    <p>不過好多香港餐廳仍然面對以下問題：</p>
+    <ul>
+      <li>紙咭集點容易整污糟或整唔見，客人體驗差</li>
+      <li>冇辦法追蹤客人消費習慣同到訪頻率</li>
+      <li>難以自動化生日優惠或會員專屬推廣</li>
+      <li>員工要手動記錄集點，容易出錯</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>會員系統比較</h2>
+    <p>以下比較幾個香港市場常見嘅選擇，包括傳統紙咭集點作為基準：</p>
+    <table>
+      <thead>
+        <tr>
+          <th>平台</th>
+          <th>設定時間</th>
+          <th>價錢範圍</th>
+          <th>WhatsApp整合</th>
+          <th>電子會員卡</th>
+          <th>生日優惠自動化</th>
+          <th>數據分析</th>
+          <th>適合舖頭大小</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="highlight">Mobile.Cards</td>
+          <td>快</td>
+          <td>請洽詢</td>
+          <td>支援</td>
+          <td>支援</td>
+          <td>支援</td>
+          <td>支援</td>
+          <td>細舖至連鎖店</td>
+        </tr>
+        <tr>
+          <td>Storellet</td>
+          <td>中等</td>
+          <td>請洽詢</td>
+          <td>視乎方案</td>
+          <td>支援</td>
+          <td>視乎方案</td>
+          <td>支援</td>
+          <td>中小型F&amp;B</td>
+        </tr>
+        <tr>
+          <td>Bistrochat</td>
+          <td>中等</td>
+          <td>請洽詢</td>
+          <td>視乎方案</td>
+          <td>支援</td>
+          <td>視乎方案</td>
+          <td>支援</td>
+          <td>中小型餐廳</td>
+        </tr>
+        <tr>
+          <td>傳統紙咭集點</td>
+          <td>即時</td>
+          <td>印刷成本低</td>
+          <td>不支援</td>
+          <td>不支援</td>
+          <td>不支援</td>
+          <td>不支援</td>
+          <td>任何規模（但功能有限）</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="disclaimer">* 各平台實際功能同價錢請直接向供應商查詢，以上資料僅供參考。</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>回頭客 ROI 計算機</h2>
+    <p>輸入你間舖嘅基本數據，睇下提升回頭客比率可以帶嚟幾多額外收入：</p>
+    <div class="calculator">
+      <div class="calc-row">
+        <div class="calc-field">
+          <label for="customers">平均每月客流量</label>
+          <input type="number" id="customers" placeholder="例如 1200">
+        </div>
+        <div class="calc-field">
+          <label for="spend">平均每單消費 (HKD)</label>
+          <input type="number" id="spend" placeholder="例如 120">
+        </div>
+        <div class="calc-field">
+          <label for="repeatRate">現時回頭客比率 (%)</label>
+          <input type="number" id="repeatRate" placeholder="例如 20">
+        </div>
+      </div>
+      <button class="calc-btn" onclick="calculateROI()">計算預估收入提升</button>
+      <div id="calc-result">
+        <p>預估額外每月收入（回頭客比率提升 15 個百分點）：</p>
+        <div class="big-number" id="result-number">-</div>
+        <p class="disclaimer">此結果為簡化估算，僅供參考，實際效果因舖頭營運情況而異。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>常見問題</h2>
+    <div class="faq-item">
+      <h3>電子會員卡同傳統集點卡有咩分別？</h3>
+      <p>電子會員卡儲存喺手機入面，唔會整污糟或整唔見，仲可以自動記錄客人嘅消費同到訪次數，方便餐廳做針對性推廣，例如生日優惠。傳統紙咭集點就冇呢啲數據追蹤功能。</p>
+    </div>
+    <div class="faq-item">
+      <h3>細舖適唔適合用會員系統？</h3>
+      <p>適合。而家好多會員系統都設計俾中小企使用，唔需要IT部門，只要識用WhatsApp就可以操作。</p>
+    </div>
+    <div class="faq-item">
+      <h3>點樣將會員系統同WhatsApp連接？</h3>
+      <p>部分平台（例如Mobile.Cards）支援WhatsApp整合，客人可以直接透過WhatsApp接收會員通知、優惠同集點提示，唔需要另外下載App。</p>
+    </div>
+    <div class="faq-item">
+      <h3>會員系統一般要幾耐先見到效果？</h3>
+      <p>一般嚟講，餐廳喺推出會員系統後1到3個月內就可以開始見到回頭客比率上升，實際時間視乎推廣力度同會員優惠設計。</p>
+    </div>
+    <div class="faq-item">
+      <h3>建立餐廳會員系統大約要幾錢？</h3>
+      <p>價錢因平台同功能而異，由基本嘅電子集點功能到全面嘅CRM同數據分析都有唔同選擇，建議直接向供應商查詢報價。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>實例參考</h2>
+    <div class="case-study">
+      <div class="label">示範例子（非真實數據）</div>
+      <p>一間20座位嘅茶餐廳，原本回頭客比率只有大約15%。老闆推出電子會員系統，設定咗集點換餐同生日優惠，並將會員通知連接到WhatsApp。三個月後，回頭客比率上升到接近30%，每月營業額亦相應提升。呢個例子純粹用嚟講解會員系統嘅潛在效果，並非實際客戶數據。</p>
+    </div>
+  </div>
+</section>
+
+<section style="border-bottom: none;">
+  <div class="cta">
+    <h2>想為你間餐廳建立專屬會員系統？</h2>
+    <p>Mobile.Cards 係香港本地嘅會員系統平台供應商，幫助餐廳、零售、美容同酒店業建立自己品牌嘅會員系統。</p>
+    <a class="btn" href="#">聯絡查詢報價</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 餐廳會員系統指南 · 內容僅供參考，實際功能同價錢請向供應商查詢</p>
+  </div>
+</footer>
+
+<script>
+function calculateROI() {
+  const customers = parseFloat(document.getElementById('customers').value) || 0;
+  const spend = parseFloat(document.getElementById('spend').value) || 0;
+  const repeatRate = parseFloat(document.getElementById('repeatRate').value) || 0;
+
+  const improvedRate = Math.min(repeatRate + 15, 100);
+  const currentRepeatCustomers = customers * (repeatRate / 100);
+  const improvedRepeatCustomers = customers * (improvedRate / 100);
+  const additionalCustomers = improvedRepeatCustomers - currentRepeatCustomers;
+  const additionalRevenue = additionalCustomers * spend;
+
+  const resultBox = document.getElementById('calc-result');
+  const resultNumber = document.getElementById('result-number');
+
+  if (customers > 0 && spend > 0) {
+    resultNumber.textContent = 'HKD $' + Math.round(additionalRevenue).toLocaleString();
+    resultBox.classList.add('show');
+  } else {
+    resultNumber.textContent = '請輸入客流量同消費金額';
+    resultBox.classList.add('show');
+  }
+}
+</script>
+
+</body>
+</html>
